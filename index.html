@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Helena Mendes | Psicologia Clínica</title>
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        /* --- VARIÁVEIS --- */
+        :root {
+            --primary: #2C5F58;
+            --primary-dark: #1A3D38;
+            --primary-light: #4A857C;
+            --accent: #C9A962;
+            --accent-light: #D4B878;
+            --bg-light: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --bg-dark: #1A1A1A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A5568;
+            --text-muted: #718096;
+            --border-light: #E2E8F0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before { left: 100%; }
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .section-padding { padding: 100px 0; }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 18px;
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 20px auto 0;
+            position: relative;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .section-divider::before { left: -15px; }
+        .section-divider::after { right: -15px; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+            padding: 25px 0;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(255, 255, 255, 0.99);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo i { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .close-menu {
+            display: none;
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 120px;
+            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 70%);
+            transform: rotate(15deg);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 28px;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(201, 169, 98, 0.2);
+            z-index: -1;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 90%;
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 30px;
+            left: -25px;
+            background: var(--bg-white);
+            padding: 22px 28px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .hero-badge i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .hero-badge-text strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-badge-text span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- SOBRE --- */
+        .about {
+            background: var(--bg-white);
+            position: relative;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img-wrapper img {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-lg);
+            z-index: -1;
+        }
+
+        .about-text h3 {
+            font-size: 2.3rem;
+            margin-bottom: 18px;
+        }
+
+        .about-text .crp {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 45px 0;
+            padding: 35px 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* --- SERVIÇOS --- */
+        .services {
+            background: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 45px 35px;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background: rgba(44, 95, 88, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            color: var(--primary);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            color: #fff;
+            transform: rotateY(180deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* --- DEPOIMENTOS --- */
+        .testimonials {
+            background: var(--bg-white);
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 950px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 30px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            padding: 50px 40px;
+            text-align: center;
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 28px;
+            border: 3px solid var(--accent);
+        }
+
+        .testimonial-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .testimonial-author {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 35px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* --- FAQ --- */
+        .faq {
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-white);
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            color: var(--accent);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 30px 25px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-item.active {
+            border-color: var(--primary-light);
+        }
+
+        /* --- CONTATO --- */
+        .contact {
+            background: var(--bg-white);
+        }
+
+        .contact-wrapper {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info {
+            padding: 65px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            gap: 20px;
+        }
+
+        .contact-icon-box {
+            width: 55px;
+            height: 55px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            min-height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg-dark);
+            color: #fff;
+            padding: 90px 0 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-desc {
+            max-width: 500px;
+            margin: 0 auto 35px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 35px 0;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            transform: translateY(-4px);
+        }
+
+        .copyright {
+            margin-top: 55px;
+            padding-top: 35px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* --- FLOATING ELEMENTS --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 62px;
+            height: 62px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.45);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 52px;
+            height: 52px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 998;
+            box-shadow: var(--shadow-md);
+            font-size: 1.1rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+        }
+
+        /* --- SCROLL PROGRESS --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 1001;
+            width: 0%;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            .section-header h2 { font-size: 2.3rem; }
+            .hero-image img { height: 400px; }
+            .about-content { gap: 60px; }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                width: 85%;
+                max-width: 400px;
+                height: 100vh;
+                background: var(--bg-white);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 45px;
+                box-shadow: var(--shadow-lg);
+                transition: 0.4s ease;
+                z-index: 1001;
+                padding: 40px;
+            }
+
+            .nav-links.active { right: 0; }
+            .nav-links a { font-size: 1.2rem; color: var(--text-primary); }
+            .close-menu { display: block; }
+
+            .hero-content, .about-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero { padding-top: 130px; text-align: center; }
+            .hero-text h1 { font-size: 2.3rem; }
+            .hero-text p { margin: 0 auto 30px; }
+            .hero-btns { justify-content: center; }
+            
+            .hero-image { order: -1; margin-bottom: 30px; }
+            .hero-image img { height: 350px; }
+            
+            .hero-badge {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: -20px;
+                width: 90%;
+                justify-content: center;
+            }
+
+            .about-img-wrapper { order: -1; }
+            .stats-grid { grid-template-columns: 1fr; gap: 35px; }
+            
+            .contact-info { padding: 40px 30px; }
+            .map-container { min-height: 300px; }
+            
+            .section-padding { padding: 70px 0; }
+            
+            .btn { width: 100%; margin-bottom: 12px; }
+            .btn-outline { margin-left: 0; }
+            
+            .whatsapp-float { bottom: 20px; left: 20px; width: 58px; height: 58px; }
+            .back-to-top { bottom: 20px; right: 20px; width: 48px; height: 48px; }
+            
+            .service-card { padding: 38px 28px; }
+            .testimonial-card { padding: 40px 28px; }
+            .testimonial-text { font-size: 1.15rem; }
+            
+            .faq-question { padding: 20px; font-size: 0.95rem; }
+            .faq-answer-content { padding: 0 20px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 1.9rem; }
+            .section-header h2 { font-size: 1.9rem; }
+            .contact-item { flex-direction: column; align-items: center; text-align: center; }
+            .hero-badge { padding: 18px 22px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Progresso -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#inicio" class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>Dra. Helena Mendes</span>
+                </a>
+                <ul class="nav-links">
+                    <button class="close-menu"><i class="fas fa-times"></i></button>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Especialidades</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+                <button class="hamburger"><i class="fas fa-bars"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Cuidado psicológico <br><span>humanizado & científico</span></h1>
+                    <p>Atendimento clínico especializado baseado em evidências, com abordagem integrativa para promover saúde mental e bem-estar emocional.</p>
+                    <div class="hero-btns">
+                        <a href="#contato" class="btn">Agendar Consulta</a>
+                        <a href="#servicos" class="btn btn-outline">Conhecer Serviços</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Consultório">
+                    </div>
+                    <div class="hero-badge">
+                        <i class="fas fa-award"></i>
+                        <div class="hero-badge-text">
+                            <strong>+10 Anos</strong>
+                            <span>de Experiência Clínica</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="about section-padding">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dra. Helena Mendes">
+                </div>
+                <div class="about-text">
+                    <h3>Dra. Helena Mendes</h3>
+                    <span class="crp">Psicóloga Clínica | CRP 06/99887</span>
+                    <p>Especialista em Psicologia Clínica com formação pela Universidade de São Paulo e pós-graduação em Terapia Cognitivo-Comportamental. Atuo há mais de uma década oferecendo atendimento psicológico baseado em evidências científicas.</p>
+                    <p>Minha abordagem integra técnicas validadas cientificamente com uma escuta acolhedora e ética, respeitando o ritmo e a singularidade de cada paciente.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="800">0</span>
+                            <span class="stat-label">Pacientes Atendidos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="10">0</span>
+                            <span class="stat-label">Anos de Experiência</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="97">0</span>
+                            <span class="stat-label">% de Satisfação</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contato" class="btn">Agendar Atendimento</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="services section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Especialidades</h2>
+                <p>Atendimento especializado para diferentes demandas em saúde mental</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user"></i></div>
+                    <h3>Psicoterapia Individual</h3>
+                    <p>Atendimento personalizado para adultos com foco em autoconhecimento e resolução de conflitos emocionais.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-video"></i></div>
+                    <h3>Atendimento Online</h3>
+                    <p>Consultas por videoconferência com a mesma qualidade do presencial, com flexibilidade de horário.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Ansiedade e Depressão</h3>
+                    <p>Tratamento especializado para transtornos de ansiedade, depressão e outros quadros clínicos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Terapia de Casal</h3>
+                    <p>Mediação profissional para melhoria da comunicação e resolução de conflitos relacionais.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Estresse e Burnout</h3>
+                    <p>Estratégias para gestão do estresse e prevenção da síndrome do esgotamento profissional.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Desenvolvimento Pessoal</h3>
+                    <p>Processo terapêutico focado em crescimento pessoal e alcance de potencial máximo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas Frequentes</h2>
+                <p>Tire suas dúvidas sobre o processo terapêutico</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como funciona a primeira sessão?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>A primeira sessão é dedicada à avaliação inicial, onde conhecemos sua história, entendemos suas demandas e estabelecemos os objetivos do tratamento. É um momento de acolhimento e esclarecimento de dúvidas sobre o processo terapêutico.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Qual a duração de cada sessão?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Cada sessão tem duração de 50 minutos. A frequência é definida em conjunto, sendo o mais comum o atendimento semanal, mas podendo ser ajustada conforme a necessidade de cada paciente.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Vocês aceitam convênio?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>O atendimento é particular, mas forneço recibo para possível reembolso junto ao seu convênio. Muitas operadoras oferecem reembolso parcial ou total para psicoterapia.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como funciona a terapia online?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>A terapia online é realizada por videoconferência através de plataforma segura e com sigilo garantido. O processo terapêutico mantém a mesma qualidade do presencial, com a vantagem da flexibilidade de local.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quantas sessões são necessárias?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>A duração do tratamento varia conforme a demanda de cada paciente. Alguns casos podem ser resolvidos em poucas sessões, enquanto outros podem exigir um acompanhamento mais prolongado. Isso é avaliado em conjunto ao longo do processo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Qual a política de cancelamento?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Cancelamentos devem ser comunicados com até 24 horas de antecedência. Cancelamentos com menos de 24 horas estão sujeitos ao pagamento da sessão, conforme resolução do Conselho Federal de Psicologia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Depoimentos</h2>
+                <p>Relatos de pacientes sobre sua experiência em terapia</p>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel-track" id="track">
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Paciente" class="testimonial-img">
+                        <p class="testimonial-text">"A Dra. Helena possui uma escuta atenta e profissional. Me senti acolhida desde a primeira sessão e os resultados foram além do esperado."</p>
+                        <p class="testimonial-author">Mariana S.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Paciente" class="testimonial-img">
+                        <p class="testimonial-text">"O atendimento online funcionou perfeitamente para minha rotina. Profissionalismo e empatia em cada sessão."</p>
+                        <p class="testimonial-author">Carlos Eduardo</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Paciente" class="testimonial-img">
+                        <p class="testimonial-text">"Consegui superar crises de ansiedade que duravam anos. As ferramentas aprendidas faço uso até hoje no cotidiano."</p>
+                        <p class="testimonial-author">Fernanda L.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Paciente" class="testimonial-img">
+                        <p class="testimonial-text">"Profissional excepcional. Cada sessão representa um avanço significativo em minha jornada de autoconhecimento."</p>
+                        <p class="testimonial-author">Ricardo M.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://images.unsplash.com/photo-1554151228-14d9def656ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Paciente" class="testimonial-img">
+                        <p class="testimonial-text">"Nosso relacionamento estava em crise. Com a terapia de casal, reencontramos o respeito e a comunicação saudável."</p>
+                        <p class="testimonial-author">Juliana & Pedro</p>
+                    </div>
+                </div>
+                
+                <div class="carousel-dots" id="dots-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contact section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entre em Contato</h2>
+                <p>Agende sua consulta ou esclareça suas dúvidas</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon-box"><i class="fas fa-location-dot"></i></div>
+                        <div class="contact-details">
+                            <h4>Endereço</h4>
+                            <p>Rua das Acácias, 450 - Jardins, São Paulo - SP</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h4>Telefone / WhatsApp</h4>
+                            <p>(11) 99999-8888</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>contato@drahelenamendes.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box"><i class="fas fa-clock"></i></div>
+                        <div class="contact-details">
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Sexta: 08h às 20h<br>Sábado: 08h às 13h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.198176692688!2d-46.65219368502223!3d-23.564917584681244!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9432f8c95c0!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1635789456789!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Dra. Helena Mendes</div>
+            <p class="footer-desc">Psicologia Clínica | CRP 06/99887<br>Atendimento baseado em evidências científicas com abordagem humanizada.</p>
+            <div class="social-icons">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 Dra. Helena Mendes. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Elementos Flutuantes -->
+    <a href="https://wa.me/5511999998888?text=Olá! Gostaria de agendar uma consulta." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // --- MENU MOBILE ---
+        const hamburger = document.querySelector('.hamburger');
+        const closeMenu = document.querySelector('.close-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        function toggleMenu() {
+            navLinks.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        closeMenu.addEventListener('click', toggleMenu);
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // --- HEADER SCROLL & PROGRESS BAR ---
+        const header = document.getElementById('header');
+        const backToTop = document.getElementById('backToTop');
+        const scrollProgress = document.getElementById('scrollProgress');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // --- FAQ ACCORDION ---
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Fecha todos os outros
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle do atual
+                item.classList.toggle('active');
+            });
+        });
+
+        // --- CARROSSEL AUTOMÁTICO ---
+        const track = document.getElementById('track');
+        const dotsContainer = document.getElementById('dots-container');
+        const slides = document.querySelectorAll('.testimonial-card');
+        let currentIndex = 0;
+        let slideInterval;
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+                resetTimer();
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateDots() {
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+        }
+
+        function goToSlide(index) {
+            track.style.transform = `translateX(-${index * 100}%)`;
+            currentIndex = index;
+            updateDots();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            goToSlide(currentIndex);
+        }
+
+        function startTimer() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            startTimer();
+        }
+
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        carouselContainer.addEventListener('mouseleave', startTimer);
+
+        startTimer();
+
+        // --- ANIMAÇÃO DE NÚMEROS ---
+        const statNumbers = document.querySelectorAll('.stat-number');
+        let animated = false;
+
+        function animateCounters() {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const increment = target / 50;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        const label = stat.parentElement.querySelector('.stat-label').textContent;
+                        stat.textContent = Math.ceil(current) + (label.includes('%') ? '%' : '+');
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        stat.textContent = target + (label.includes('%') ? '%' : '+');
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        const statsSection = document.querySelector('.stats-grid');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animated) {
+                    animateCounters();
+                    animated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(statsSection);
+
+        // --- SCROLL ANIMATIONS ---
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .about-text, .about-img-wrapper, .contact-item, .faq-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
